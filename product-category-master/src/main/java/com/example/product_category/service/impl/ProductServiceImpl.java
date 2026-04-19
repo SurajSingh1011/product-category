@@ -100,6 +100,19 @@ public class ProductServiceImpl implements IProductService {
     }
 
     @Override
+    public boolean updateQuantity(int Id, int quantity) {
+        Product product= productRepository.findById(Id).orElseThrow(
+                () -> new ResourceNotFoundException("Product", "ProductID", String.valueOf(Id)));
+        //Product product=ProductMapper.mapToProduct(productDtoPost,new Product());
+        if(product.getQuantity()<quantity){
+            throw new RuntimeException("Stock not available");
+        }
+        product.setQuantity(product.getQuantity()-quantity);
+        productRepository.save(product);
+        return true;
+    }
+
+    @Override
     @Transactional
     public boolean deleteCategory(int id) {
         Category category=categoryRepository.findByCategoryCode(id).orElseThrow(
@@ -123,9 +136,10 @@ public class ProductServiceImpl implements IProductService {
         if(optionalProduct.isPresent() && optionalCategory.isPresent()){
             Product existingProduct=optionalProduct.get();
             existingProduct.setName(product.getName());
-            existingProduct.setDesc(product.getDesc());
+            existingProduct.setDescription(product.getDescription());
             existingProduct.setPrice(product.getPrice());
-            existingProduct.setCategorycode(product.getCategoryCode());
+            existingProduct.setCategoryCode(product.getCategoryCode());
+            existingProduct.setQuantity(product.getQuantity());
             Product updateProduct = productRepository.save(existingProduct);
         }
         else {

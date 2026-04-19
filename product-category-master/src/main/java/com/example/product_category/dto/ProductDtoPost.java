@@ -22,6 +22,9 @@ public class ProductDtoPost {
     @NotNull(message = "CategoryCode is mandatory")
     private int categoryCode;
 
+   @NotNull(message = "Quantity is mandatory")
+    private int quantity;
+
     public String getName() {
         return name;
     }
@@ -54,11 +57,20 @@ public class ProductDtoPost {
         this.categoryCode = categoryCode;
     }
 
-    public ProductDtoPost(String name, String price, String description, int categoryCode) {
+    public int getQuantity() {
+        return quantity;
+    }
+
+    public void setQuantity(int quantity) {
+        this.quantity = quantity;
+    }
+
+    public ProductDtoPost(String name, String price, String description, int categoryCode, int quantity) {
         this.name = name;
         this.price = price;
         this.description = description;
         this.categoryCode = categoryCode;
+        this.quantity = quantity;
     }
 
     public ProductDtoPost() {

@@ -19,6 +19,9 @@ public class Product {
     @Column(name = "price", nullable = false)
     private Double price;
 
+    @Column(name="quantity",nullable = false)
+    private int quantity;
+
     @Column(name = "description", nullable = false)
     private String description;
 
@@ -30,7 +33,7 @@ public class Product {
     }
 
     public void setId(int id) {
-        id = id;
+        this.id = id;
     }
 
     public String getName() {
@@ -49,11 +52,19 @@ public class Product {
         this.price = price;
     }
 
-    public String getDesc() {
+    public int getQuantity() {
+        return quantity;
+    }
+
+    public void setQuantity(int quantity) {
+        this.quantity = quantity;
+    }
+
+    public String getDescription() {
         return description;
     }
 
-    public void setDesc(String description) {
+    public void setDescription(String description) {
         this.description = description;
     }
 
@@ -61,15 +72,16 @@ public class Product {
         return categoryCode;
     }
 
-    public void setCategorycode(int categoryCode) {
+    public void setCategoryCode(int categoryCode) {
         this.categoryCode = categoryCode;
     }
 
-    public Product(int id, String name, Double price, String desc, int categoryCode) {
-        id = id;
+    public Product(int id, String name, Double price, int quantity, String description, int categoryCode) {
+        this.id = id;
         this.name = name;
         this.price = price;
-        this.description = desc;
+        this.quantity = quantity;
+        this.description = description;
         this.categoryCode = categoryCode;
     }
 

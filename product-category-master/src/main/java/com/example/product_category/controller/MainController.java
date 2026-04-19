@@ -20,12 +20,13 @@ import javax.validation.Valid;
 import java.util.List;
 
 @RestController
-@RequestMapping(path="/api", produces = {MediaType.APPLICATION_JSON_VALUE})
+@RequestMapping(path="/api/prod-catg", produces = {MediaType.APPLICATION_JSON_VALUE})
 @AllArgsConstructor
 @Validated
 public class MainController {
     @Autowired
     private IProductService iProductService;
+
     @GetMapping("/products/{Id}")
     public ResponseEntity<ProductDto> fetchProductDetails(@PathVariable
                                                            int Id) {
@@ -86,6 +87,20 @@ public class MainController {
             return ResponseEntity
                     .status(HttpStatus.OK)
                     .body("Product Updated Successfully");
+        }else{
+            return ResponseEntity
+                    .status(HttpStatus.EXPECTATION_FAILED)
+                    .body("Update Operation Failed. Check once again!!!");
+        }
+    }
+
+    @PutMapping("/products/quantity/{Id}")
+    public ResponseEntity<String> updateProductQuantity(@PathVariable int Id,@RequestParam(name = "quantity") int quantity){
+        boolean isUpdated=iProductService.updateQuantity(Id,quantity);
+        if(isUpdated) {
+            return ResponseEntity
+                    .status(HttpStatus.OK)
+                    .body("Quantity Updated Successfully");
         }else{
             return ResponseEntity
                     .status(HttpStatus.EXPECTATION_FAILED)

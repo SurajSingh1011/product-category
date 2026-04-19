@@ -22,6 +22,8 @@ public interface IProductService {
 
     boolean deleteProduct(int id);
 
+    boolean updateQuantity(int Id,int quantity);
+
     boolean deleteCategory(int id);
 
 
